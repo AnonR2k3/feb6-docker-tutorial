@@ -1,0 +1,25 @@
+name: Run Script in Docker
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-run:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Download your code from GitHub to the runner
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Build the Docker image using your Dockerfile
+      - name: Build Docker image
+        run: docker build -t my-list-container .
+
+      # 3. Run the container (which triggers list.sh via your CMD)
+      - name: Run script in container
+        run: docker run --rm my-list-container
+
